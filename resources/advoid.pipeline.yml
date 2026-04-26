@@ -1,0 +1,19 @@
+resources:
+  pipelines:
+    advoid:
+      name: advoid
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      root_path: "../src/advoid"
+      
+      configuration:
+        ingest_from: ${var.ingest_from}
+
+      libraries:
+        - glob:
+            include: ../src/advoid/transformations/**
+
+      environment:
+        dependencies:
+          - --editable ${workspace.file_path}
