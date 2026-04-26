@@ -1,0 +1,31 @@
+bundle:
+  name: advoid_analysis
+  uuid: d72af27d-3f64-4b92-b6a1-709f72c603ce
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+  ingest_from:
+    description: The path log ingestion
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog: advoid
+      schema: dev
+      ingest_from: /Volumes/advoid/default/raw
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Bundles/${bundle.name}/${bundle.target}
+    variables:
+      catalog: advoid
+      schema: prod
+      ingest_from: /Volumes/advoid/default/raw
